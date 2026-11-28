@@ -35,7 +35,7 @@ export default async function SoforPanel() {
           <div>
             <h1 className="text-2xl font-bold text-amber-600">🟡 Şoför Sürüş Paneli</h1>
             <p className="text-sm text-gray-500">
-              📅 Bugünün Tarihi: <strong>{new Date().toLocaleDateString("tr-TR")}</strong>
+              📅 Bugünün Tarihi: <strong>{new Date().toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })}</strong>
             </p>
           </div>
           <form action={logoutUser}>

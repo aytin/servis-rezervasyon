@@ -12,7 +12,13 @@ export default async function MusteriPanel() {
   const serviceTimes = await getServiceTimes();
   
   // Bugünkü tarihi YYYY-MM-DD formatında alıyoruz
-  const today = new Date().toISOString().split("T")[0];
+  //const today = new Date().toISOString().split("T")[0];
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Istanbul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 sm:p-8">

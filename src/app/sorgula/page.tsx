@@ -89,10 +89,22 @@ export default function SorgulaPage() {
             {reservations.map((res) => (
               <div key={res.id} className="p-4 border rounded-lg shadow-sm flex justify-between items-center bg-white text-gray-900">
                 <div>
-                  <p className="font-semibold text-lg text-gray-900">Biniş Durağı: {res.pickup}</p>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Tarih: {res.date ? new Date(res.date).toLocaleDateString("tr-TR") : "-"}
+                  <p className="font-semibold text-lg text-gray-900">
+                    🚏 Biniş Durağı: {res.pickup}
                   </p>
+                  <div className="text-sm text-gray-600 mt-1 flex flex-wrap items-center gap-2">
+                    <span>
+                      📅 Tarih: {res.date ? new Date(res.date).toLocaleDateString("tr-TR") : "-"}
+                    </span>
+                    {res.time && (
+                      <span className="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded text-xs font-semibold">
+                        🕒 Saat: {res.time}
+                      </span>
+                    )}
+                    {res.passengers && (
+                      <span>| 👥 {res.passengers} Yolcu</span>
+                    )}
+                  </div>
                   <span className={`inline-block mt-3 px-3 py-1 text-xs font-semibold rounded-full ${
                     res.status === 'CONFIRMED' ? 'bg-green-100 text-green-800' :
                     res.status === 'CANCELLED' ? 'bg-red-100 text-red-800' :

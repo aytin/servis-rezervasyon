@@ -6,11 +6,19 @@ import { revalidatePath } from "next/cache";
 // Günün Onaylanan ve Tamamlanan Yolcu Listesini Getir
 export async function getTodayDriverReservations() {
   try {
-    const today = new Date();
-    
-    // Bugünkü tarihin başlangıcı (00:00:00) ve bitişi (23:59:59)
-    const startOfDay = new Date(today.setHours(0, 0, 0, 0));
-    const endOfDay = new Date(today.setHours(23, 59, 59, 999));
+    // 1. Türkiye saatine göre bugünün "YYYY-MM-DD" tarihini net olarak al
+    const trDateStr = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Istanbul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date()); // Örn: "2026-11-28"
+
+    // 2. Türkiye saatiyle günün tam başlangıcı (00:00:00 +03:00) ve bitişi (23:59:59 +03:00)
+    // Not: Kayıtlar UTC 00:00 olarak atıldıysa (new Date("2026-11-28")), 
+    // hem UTC gece yarısını hem TR gün başlangıcını kapsayacak güvenli aralığı alıyoruz:
+    const startOfDay = new Date(`${trDateStr}T00:00:00.000Z`);
+    const endOfDay = new Date(`${trDateStr}T23:59:59.999Z`);
 
     const reservations = await db.reservation.findMany({
       where: {
@@ -30,9 +38,10 @@ export async function getTodayDriverReservations() {
           },
         },
       },
-      orderBy: {
-        pickup: "asc",
-      },
+      orderBy: [
+        { time: "asc" },      // Önce sefer saatine göre (08:30 -> 12:00 -> 17:30)
+        { createdAt: "asc" }, // Aynı saatteyse ilk talep oluşturana göre sırala
+      ],
     });
 
     return reservations;

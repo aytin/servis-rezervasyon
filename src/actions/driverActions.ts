@@ -27,7 +27,7 @@ export async function getTodayDriverReservations() {
           lte: endOfDay,
         },
         status: {
-          in: ["CONFIRMED", "COMPLETED"], // Sadece yöneticinin onayladığı veya tamamlananlar
+          in: ["CONFIRMED", "COMPLETED", "NO_SHOW"], // Sadece yöneticinin onayladığı veya tamamlananlar
         },
       },
       include: {
@@ -64,5 +64,41 @@ export async function markAsCompleted(reservationId: string) {
   } catch (error) {
     console.error("Durum güncelleme hatası:", error);
     return { error: "İşlem sırasında bir hata oluştu." };
+  }
+}
+// Yolcunun servise binmediğini işaretle (NO_SHOW)
+export async function markAsNoShow(reservationId: string) {
+  try {
+    await db.reservation.update({
+      where: { id: reservationId },
+      data: { status: "NO_SHOW" },
+    });
+
+    revalidatePath("/sofor");
+    revalidatePath("/admin");
+    revalidatePath("/musteri");
+    revalidatePath("/sorgula");
+    return { success: true };
+  } catch (error) {
+    console.error("Binmedi işaretleme hatası:", error);
+    return { error: "İşlem gerçekleştirilemedi." };
+  }
+}
+// Şoförün yanlışlıkla işaretlediği durumu geri alması (Tekrar CONFIRMED yap)
+export async function revertDriverStatus(reservationId: string) {
+  try {
+    await db.reservation.update({
+      where: { id: reservationId },
+      data: { status: "CONFIRMED" },
+    });
+
+    revalidatePath("/sofor");
+    revalidatePath("/admin");
+    revalidatePath("/musteri");
+    revalidatePath("/sorgula");
+    return { success: true };
+  } catch (error) {
+    console.error("Durum geri alma hatası:", error);
+    return { error: "Durum geri alınamadı." };
   }
 }

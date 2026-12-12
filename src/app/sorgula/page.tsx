@@ -112,7 +112,8 @@ export default function SorgulaPage() {
                   }`}>
                     {res.status === 'PENDING' ? 'Beklemede' :
                      res.status === 'CONFIRMED' ? 'Onaylandı' :
-                     res.status === 'COMPLETED' ? 'Tamamlandı' : 'İptal Edildi'}
+                     res.status === 'COMPLETED' ? 'Tamamlandı' :
+                     res.status === 'NO_SHOW' ? 'Servise Binmedi' : 'İptal Edildi'}
                   </span>
                 </div>
 

@@ -183,6 +183,8 @@ export default async function AdminPanel() {
                             ? "Onaylandı"
                             : res.status === "COMPLETED"
                             ? "Tamamlandı"
+                            : res.status === "NO_SHOW"
+                            ? "Servise Binmedi"
                             : "İptal Edildi"}
                         </span>
                       </td>

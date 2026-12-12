@@ -67,4 +67,5 @@ enum ReservationStatus {
   CONFIRMED // Onaylandı
   COMPLETED // Tamamlandı
   CANCELLED // İptal Edildi
+  NO_SHOW // Binilmedi
 }

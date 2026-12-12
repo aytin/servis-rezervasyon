@@ -3,9 +3,9 @@ import { logoutUser } from "@/actions/authActions";
 import { createReservationFormAction } from "@/actions/reservationActions";
 import { getServiceTimes } from "@/actions/adminActions";
 
-const STOPS = ["Arı-su", "Kuş cenneti", "Okul", "Kapı"];
-
 export const dynamic = "force-dynamic";
+
+const STOPS = ["Arı-su", "Kuş cenneti", "Okul", "Kapı"];
 
 export default async function MusteriPanel() {
   const reservations = await getMyReservations();
@@ -156,6 +156,8 @@ export default async function MusteriPanel() {
                         ? "Onaylandı"
                         : res.status === "COMPLETED"
                         ? "Tamamlandı"
+                        : res.status === "NO_SHOW"
+                        ? "Servise Binmedi"
                         : "İptal Edildi"}
                     </span>
                   </div>
